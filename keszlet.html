@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babusgatós — Készlet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;600;700&family=Work+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #623718;
+      --on-primary: #ffffff;
+      --primary-container: #7d4e2d;
+      --secondary-container: #ffd87c;
+      --on-secondary-container: #795d08;
+      --surface: #fff8f5;
+      --on-surface: #1e1b18;
+      --on-surface-variant: #51443c;
+      --outline: #84746b;
+      --outline-variant: #d6c3b8;
+      --ink: #1e1b18;
+      --muted: #51443c;
+      --brown: #623718;
+      --paper: #fff8f5;
+      --line: #d6c3b8;
+      --radius-btn: 0.5rem;
+      --shadow-soft: 0 4px 14px rgba(125, 78, 45, 0.1);
+      --shadow-medium: 0 8px 22px rgba(125, 78, 45, 0.16);
+      font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: linear-gradient(135deg, #fff9ef 0%, #f4eee6 45%, #eef3ee 100%);
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--secondary-container);
+      outline-offset: 2px;
+    }
+    .page { width: min(1440px, 100%); margin: 0 auto; padding: 24px; }
+    .shell {
+      border: 1px solid rgba(65, 47, 38, .13);
+      border-radius: 12px;
+      overflow: visible;
+      background: var(--paper);
+      box-shadow: 0 26px 70px rgba(54, 38, 28, .18);
+    }
+    .top-bar {
+      position: relative;
+      z-index: 30;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.85);
+      border-radius: 12px 12px 0 0;
+    }
+    .top-bar a {
+      color: var(--brown);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .top-bar strong { font-size: 18px; }
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .top-bar-cart {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: none;
+      border-radius: 9999px;
+      color: var(--brown);
+      background: transparent;
+      cursor: pointer;
+    }
+    .top-bar-cart:hover { background: rgba(98, 55, 24, .06); }
+    .top-bar-cart .material-symbols-outlined { font-size: 24px; line-height: 1; }
+    .header-cart-wrap { position: relative; }
+    .header-cart-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--brown);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 16px;
+      text-align: center;
+    }
+    .cart-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(340px, calc(100vw - 24px));
+      z-index: 80;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(54, 38, 28, .18);
+      padding: 16px;
+      display: none;
+    }
+    .cart-popover.is-open { display: block; }
+    .cart-popover h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+    .cart-popover .cart-empty {
+      padding: 16px 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      margin: 0 0 12px;
+    }
+    .cart-popover .cart-line {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-popover .cart-line img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .cart-popover .cart-line--cake { align-items: start; }
+    .cart-popover .cart-line-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .cart-popover .cart-line-detail {
+      display: block;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .cart-popover .cart-line-price {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown);
+    }
+    .cart-popover .cart-cake-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-top: 4px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--brown);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cart-popover .cart-cake-toggle .material-symbols-outlined {
+      font-size: 16px;
+      transition: transform .2s ease;
+    }
+    .cart-popover .cart-cake-toggle.is-open .material-symbols-outlined { transform: rotate(180deg); }
+    .cart-popover .cart-cake-deco-list {
+      list-style: disc;
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .cart-popover .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .cart-popover .primary-btn {
+      width: 100%;
+      text-decoration: none;
+      color: var(--on-primary) !important;
+      background: var(--primary);
+    }
+    .cart-popover .primary-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary) !important;
+    }
+    .cart-popover .primary-btn.is-disabled {
+      pointer-events: none;
+      opacity: .55;
+    }
+    .cart-popover .cart-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .cart-popover .cart-actions a { pointer-events: auto; cursor: pointer; }
+    .cart-popover .ghost-btn {
+      width: 100%;
+      height: 38px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .cart-popover .hidden { display: none !important; }
+    .cart-line-remove {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      box-shadow: none;
+    }
+    .cart-line-remove:hover { color: var(--brown); background: transparent; }
+    .cart-line-remove .material-symbols-outlined { font-size: 18px; }
+    .primary-btn,
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      line-height: 20px;
+    }
+    .primary-btn {
+      height: 44px;
+      padding: 0 24px;
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+      text-decoration: none;
+    }
+    .primary-btn:hover {
+      background: var(--primary-container);
+      box-shadow: var(--shadow-medium);
+    }
+    .ghost-btn {
+      height: 44px;
+      padding: 0 20px;
+      text-decoration: none;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .ghost-btn:hover { background: rgba(98, 55, 24, 0.06); }
+    .catalog-intro {
+      margin: 38px 38px 8px;
+    }
+    .catalog-intro h2 {
+      margin: 0 0 12px;
+      font-family: "Libre Caslon Text", Georgia, serif;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.05;
+      color: var(--brown);
+    }
+    .catalog-intro p {
+      margin: 0;
+      max-width: 40rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    .content-band { padding: 24px 38px 38px; }
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title h2 {
+      font-family: "Libre Caslon Text", Georgia, serif;
+      font-size: 32px;
+      margin: 0;
+      color: var(--brown);
+    }
+    .catalog-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 32px 0;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .product {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.72);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product .photo { height: 110px; background: #eee; overflow: hidden; }
+    .product img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product .meta {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .product strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+      min-height: calc(1.35em * 2);
+    }
+    .product span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .price {
+      margin-top: auto;
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 17px;
+    }
+    .primary-btn.is-disabled { pointer-events: none; opacity: .55; }
+    .mobile-bottom-nav { display: none; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .lang-switcher {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 9999px;
+      background: rgba(255, 248, 245, .92);
+      border: 1px solid var(--outline-variant);
+    }
+    .lang-btn {
+      min-width: 2rem;
+      padding: 4px 8px;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .lang-btn--active { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .lang-btn:hover:not(.lang-btn--active) { background: rgba(98, 55, 24, .06); }
+    .mobile-cart-wrap { display: none; }
+    @media (max-width: 760px) {
+      .page { padding: 10px; }
+      .catalog-intro, .content-band { margin-left: 16px; margin-right: 16px; padding-left: 0; padding-right: 0; }
+      .catalog-intro { margin-top: 24px; }
+      .content-band { padding-bottom: 24px; }
+      .section-title h2 { font-size: 26px; }
+    }
+    @media (max-width: 899px) {
+      body { padding-bottom: 88px; }
+      .top-bar { display: none; }
+      .mobile-cart-wrap {
+        display: block;
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 60;
+      }
+      .mobile-cart-wrap .top-bar-cart {
+        background: rgba(255, 248, 245, .95);
+        border: 1px solid var(--outline-variant);
+        box-shadow: 0 4px 14px rgba(30, 27, 24, .12);
+      }
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 390px;
+        z-index: 50;
+        background: var(--surface);
+        border-top: 1px solid var(--outline-variant);
+        box-shadow: 0 -4px 20px rgba(30, 27, 24, .08);
+        justify-content: space-around;
+        align-items: center;
+        padding: 12px 16px;
+      }
+      .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        color: var(--on-surface-variant);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        padding: 4px 20px;
+        border-radius: 9999px;
+      }
+      .mobile-bottom-nav a.is-active {
+        background: var(--secondary-container);
+        color: var(--on-secondary-container);
+      }
+      .mobile-bottom-nav .material-symbols-outlined { font-size: 24px; }
+      .mobile-bottom-nav a.is-active .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    }
+  </style>
+</head>
+<body data-page="catalog">
+  <main class="page">
+    <section class="shell">
+      <header class="top-bar">
+        <a href="index.html" data-i18n="order.back">← Vissza a furgonhoz</a>
+        <strong data-i18n="nav.stock">Készlet</strong>
+        <div class="top-bar-actions">
+          <div class="lang-switcher" role="group" data-i18n-aria-label="lang.label" aria-label="Nyelv"><button type="button" class="lang-btn lang-btn--active" data-lang="hu" aria-pressed="true">HU</button><button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button></div>
+          <div class="header-cart-wrap">
+            <button type="button" class="top-bar-cart" id="header-cart-btn" data-i18n-aria-label="order.cartTitle" aria-label="Kosár" aria-expanded="false" aria-controls="header-cart-popover">
+              <span class="material-symbols-outlined">shopping_basket</span>
+              <span class="header-cart-badge" data-cart-badge hidden>0</span>
+            </button>
+            <div class="cart-popover" id="header-cart-popover" role="dialog" aria-labelledby="header-cart-title">
+              <h3 id="header-cart-title" data-i18n="order.cartTitle">Kosár</h3>
+              <div id="header-cart-items" class="cart-items" aria-live="polite"></div>
+              <div class="total"><span data-i18n="order.expectedPrice">Összesen</span><span id="header-cart-total">0 Ft</span></div>
+              <div class="cart-actions">
+                <a class="primary-btn is-disabled" id="header-cart-checkout" href="checkout.html" data-i18n="order.checkout" aria-disabled="true">Rendelés véglegesítése</a>
+                <a class="ghost-btn hidden" id="header-cart-past-orders" href="checkout.html" data-i18n="order.pastOrders">Korábbi rendelések</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="catalog-intro">
+        <h2 data-i18n="catalog.heroTitle">Amit a pékség készít</h2>
+        <p data-i18n="catalog.heroText">Kézműves kenyereink és süteményeink — ezeket sütjük a kemencében. A furgonban a napi készlet szerint kaphatók.</p>
+      </section>
+
+      <div class="content-band">
+        <section>
+          <div class="section-title">
+            <h2 data-i18n="stock.bread">Kenyerek</h2>
+          </div>
+          <div class="products">
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/kovaszos-barna.jpg" alt="Vadkovászos félbarna Babusgatós" data-i18n-alt="catalog.product.felbarna.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.felbarna.name">Vadkovászos félbarna Babusgatós</strong>
+                <span>1 kg</span>
+                <div class="price">1 400 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/burgonyas.jpg" alt="Vadkovászos Burgonyás" data-i18n-alt="catalog.product.burgonyas.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.burgonyas.name">Vadkovászos Burgonyás</strong>
+                <span>500 g</span>
+                <div class="price">1 390 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/kovaszos-barna.jpg" alt="Vadkovászos Kendermagos" data-i18n-alt="catalog.product.kendermagos.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.kendermagos.name">Vadkovászos Kendermagos</strong>
+                <span>500 g</span>
+                <div class="price">1 600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/kovaszos-barna.jpg" alt="Vadkovászos teljes kiőrlésű" data-i18n-alt="catalog.product.wholemeal.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.wholemeal.name">Vadkovászos teljes kiőrlésű</strong>
+                <span>500 g</span>
+                <div class="price">1 590 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/kovaszos.jpg" alt="Vadkovászos Rozs Babusgatós" data-i18n-alt="catalog.product.rye.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.rye.name">Vadkovászos Rozs Babusgatós</strong>
+                <span>1 kg</span>
+                <div class="price">1 500 Ft</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <hr class="catalog-divider">
+
+        <section>
+          <div class="section-title">
+            <h2 data-i18n="stock.pastry">Sütemények</h2>
+          </div>
+          <div class="products">
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/kakaos-csiga.jpg" alt="Kakaós csiga" data-i18n-alt="catalog.product.kakaosCsiga.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.kakaosCsiga.name">Kakaós csiga</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/dios-retees.jpg" alt="Diós rétes" data-i18n-alt="catalog.product.diosRetes.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.diosRetes.name">Diós rétes</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/turos-retes.jpg" alt="Túrós rétes" data-i18n-alt="catalog.product.turosRetes.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.turosRetes.name">Túrós rétes</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/csokis-muffin.jpg" alt="Csokis muffin" data-i18n-alt="catalog.product.csokisMuffin.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.csokisMuffin.name">Csokis muffin</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/lekvaros-bukta.jpg" alt="Lekváros bukta" data-i18n-alt="catalog.product.lekvarosBukta.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.lekvarosBukta.name">Lekváros bukta</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/lekvaros-kifli.jpg" alt="Lekváros kifli" data-i18n-alt="catalog.product.lekvarosKifli.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.lekvarosKifli.name">Lekváros kifli</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/turos-batyu.jpg" alt="Túrós batyu" data-i18n-alt="catalog.product.turosBatyu.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.turosBatyu.name">Túrós batyu</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/fank.jpg" alt="Fánk" data-i18n-alt="catalog.product.fank.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.fank.name">Fánk</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/burgonyas-pogi.jpg" alt="Burgonyás pogácsa" data-i18n-alt="catalog.product.burgonyasPogi.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.burgonyasPogi.name">Burgonyás pogácsa</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/tepertos-pogi.jpg" alt="Tepertős pogácsa" data-i18n-alt="catalog.product.tepertosPogi.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.tepertosPogi.name">Tepertős pogácsa</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/sajtos-pogi.jpg" alt="Sajtos pogácsa" data-i18n-alt="catalog.product.sajtosPogi.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.sajtosPogi.name">Sajtos pogácsa</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+            <article class="product">
+              <div class="photo"><img src="assets/K%C3%A9szlet/sutemenyek/szezam-hamburgerzsemle.jpg" alt="Szezámos hamburgerzsemle" data-i18n-alt="catalog.product.hamburgerzsemle.name"></div>
+              <div class="meta">
+                <strong data-i18n="catalog.product.hamburgerzsemle.name">Szezámos hamburgerzsemle</strong>
+                <span data-i18n="stock.unit">db</span>
+                <div class="price">600 Ft</div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div class="mobile-cart-wrap header-cart-wrap">
+    <button type="button" class="top-bar-cart" id="header-cart-btn-mobile" data-i18n-aria-label="order.cartTitle" aria-label="Kosár" aria-expanded="false" aria-controls="header-cart-popover-mobile">
+      <span class="material-symbols-outlined">shopping_basket</span>
+      <span class="header-cart-badge" data-cart-badge hidden>0</span>
+    </button>
+    <div class="cart-popover" id="header-cart-popover-mobile" role="dialog" aria-labelledby="header-cart-title-mobile">
+      <h3 id="header-cart-title-mobile" data-i18n="order.cartTitle">Kosár</h3>
+      <div id="header-cart-items-mobile" class="cart-items" aria-live="polite"></div>
+      <div class="total"><span data-i18n="order.expectedPrice">Összesen</span><span id="header-cart-total-mobile">0 Ft</span></div>
+      <div class="cart-actions">
+        <a class="primary-btn is-disabled" id="header-cart-checkout-mobile" href="checkout.html" data-i18n="order.checkout" aria-disabled="true">Rendelés véglegesítése</a>
+        <a class="ghost-btn hidden" id="header-cart-past-orders-mobile" href="checkout.html" data-i18n="order.pastOrders">Korábbi rendelések</a>
+      </div>
+    </div>
+  </div>
+  <nav class="mobile-bottom-nav" data-i18n-aria-label="order.navAria" aria-label="Fő navigáció">
+    <a href="index.html#terkep"><span class="material-symbols-outlined">local_shipping</span><span data-i18n="nav.map">Térkép</span></a>
+    <a href="keszlet.html" class="is-active" aria-current="page"><span class="material-symbols-outlined">inventory_2</span><span data-i18n="nav.stock">Készlet</span></a>
+    <a href="elorendeles.html"><span class="material-symbols-outlined">cake</span><span data-i18n="nav.order">Előrendelés</span></a>
+  </nav>
+  <script src="data/i18n.js"></script>
+  <script src="data/cart.js"></script>
+  <script>
+    function renderCartPopover() {
+      const Cart = window.BabusgatosCart;
+      if (!Cart) return;
+
+      const surfaces = [
+        {
+          items: document.getElementById("header-cart-items"),
+          total: document.getElementById("header-cart-total"),
+          checkout: document.getElementById("header-cart-checkout"),
+          pastOrders: document.getElementById("header-cart-past-orders"),
+        },
+        {
+          items: document.getElementById("header-cart-items-mobile"),
+          total: document.getElementById("header-cart-total-mobile"),
+          checkout: document.getElementById("header-cart-checkout-mobile"),
+          pastOrders: document.getElementById("header-cart-past-orders-mobile"),
+        },
+      ];
+
+      const cartItems = Cart.loadCart();
+      Cart.updateCartBadges(cartItems);
+      const hasPastOrders = Boolean(Cart.getLatestOrder?.()?.items?.length);
+
+      surfaces.forEach((surface) => {
+        if (!surface.items || !surface.total || !surface.checkout) return;
+        surface.items.innerHTML = Cart.renderCartLines(cartItems, { removable: true });
+        surface.total.textContent = Cart.formatHuf(Cart.cartTotal(cartItems));
+        const empty = !cartItems.length;
+        surface.checkout.classList.toggle("is-disabled", empty);
+        surface.checkout.setAttribute("aria-disabled", empty ? "true" : "false");
+        if (empty) surface.checkout.setAttribute("tabindex", "-1");
+        else surface.checkout.removeAttribute("tabindex");
+        surface.pastOrders?.classList.toggle("hidden", !hasPastOrders);
+        Cart.bindRemoveButtons(surface.items, () => renderCartPopover());
+      });
+    }
+
+    function bindCheckoutLinks() {
+      document.querySelectorAll("#header-cart-checkout, #header-cart-checkout-mobile, #header-cart-past-orders, #header-cart-past-orders-mobile").forEach((link) => {
+        if (link.dataset.navBound === "1") return;
+        link.dataset.navBound = "1";
+        link.addEventListener("click", (e) => {
+          if (link.classList.contains("is-disabled") || link.getAttribute("aria-disabled") === "true") {
+            e.preventDefault();
+            return;
+          }
+          const href = link.getAttribute("href");
+          if (!href) return;
+          e.preventDefault();
+          window.location.assign(href);
+        });
+      });
+    }
+
+    function initCartPopover() {
+      const pairs = [
+        {
+          toggle: document.getElementById("header-cart-btn"),
+          popover: document.getElementById("header-cart-popover"),
+        },
+        {
+          toggle: document.getElementById("header-cart-btn-mobile"),
+          popover: document.getElementById("header-cart-popover-mobile"),
+        },
+      ];
+
+      function closeAll() {
+        pairs.forEach(({ toggle, popover }) => {
+          popover?.classList.remove("is-open");
+          toggle?.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      pairs.forEach(({ toggle, popover }) => {
+        toggle?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !popover?.classList.contains("is-open");
+          closeAll();
+          if (willOpen && popover) {
+            renderCartPopover();
+            popover.classList.add("is-open");
+            toggle.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".header-cart-wrap")) return;
+        closeAll();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.BabusgatosI18n.init();
+      initCartPopover();
+      bindCheckoutLinks();
+      renderCartPopover();
+      document.addEventListener("babusgatos:langchange", () => renderCartPopover());
+      document.addEventListener("babusgatos:cartchange", () => renderCartPopover());
+      document.addEventListener("babusgatos:orderschange", () => renderCartPopover());
+    });
+  </script>
+</body>
+</html>

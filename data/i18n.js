@@ -86,6 +86,26 @@
       "stock.orderTitle": "Torta és desszert rendelés",
       "stock.orderText": "Kézműves tortáinkat és desszertjeinket előre is lefoglalhatod.",
       "stock.orderCta": "Rendelés",
+      "catalog.meta.title": "Babusgatós — Készlet",
+      "catalog.heroTitle": "Amit a pékség készít",
+      "catalog.heroText": "Kézműves kenyereink és süteményeink — ezeket sütjük a kemencében. A furgonban a napi készlet szerint kaphatók.",
+      "catalog.product.felbarna.name": "Vadkovászos félbarna Babusgatós",
+      "catalog.product.burgonyas.name": "Vadkovászos Burgonyás",
+      "catalog.product.kendermagos.name": "Vadkovászos Kendermagos",
+      "catalog.product.wholemeal.name": "Vadkovászos teljes kiőrlésű",
+      "catalog.product.rye.name": "Vadkovászos Rozs Babusgatós",
+      "catalog.product.kakaosCsiga.name": "Kakaós csiga",
+      "catalog.product.diosRetes.name": "Diós rétes",
+      "catalog.product.turosRetes.name": "Túrós rétes",
+      "catalog.product.csokisMuffin.name": "Csokis muffin",
+      "catalog.product.lekvarosBukta.name": "Lekváros bukta",
+      "catalog.product.lekvarosKifli.name": "Lekváros kifli",
+      "catalog.product.turosBatyu.name": "Túrós batyu",
+      "catalog.product.fank.name": "Fánk",
+      "catalog.product.burgonyasPogi.name": "Burgonyás pogácsa",
+      "catalog.product.tepertosPogi.name": "Tepertős pogácsa",
+      "catalog.product.sajtosPogi.name": "Sajtos pogácsa",
+      "catalog.product.hamburgerzsemle.name": "Szezámos hamburgerzsemle",
       "mobile.onTheWay": "Úton hozzád!",
       "footer.copyright": "© 2026 Földváry László (Laszlo.UI). Minden jog fenntartva.",
       "footer.tagline": "Powered by Laszlo.UI · foeldvary.com",
@@ -337,6 +357,26 @@
       "stock.orderTitle": "Torten- und Dessertbestellung",
       "stock.orderText": "Unsere handgemachten Torten und Desserts können Sie im Voraus bestellen.",
       "stock.orderCta": "Bestellen",
+      "catalog.meta.title": "Babusgatós — Bestand",
+      "catalog.heroTitle": "Was die Bäckerei backt",
+      "catalog.heroText": "Unsere handgemachten Brote und Gebäcke — frisch aus dem Ofen. Im Transporter je nach Tagesbestand erhältlich.",
+      "catalog.product.felbarna.name": "Babusgatós Mischbrot",
+      "catalog.product.burgonyas.name": "Kartoffel-Sauerteigbrot",
+      "catalog.product.kendermagos.name": "Hanfsamen-Sauerteigbrot",
+      "catalog.product.wholemeal.name": "Vollkorn-Sauerteigbrot",
+      "catalog.product.rye.name": "Babusgatós Roggenbrot",
+      "catalog.product.kakaosCsiga.name": "Schokoschnecke",
+      "catalog.product.diosRetes.name": "Walnussstrudel",
+      "catalog.product.turosRetes.name": "Apfel/Topfenstrudel",
+      "catalog.product.csokisMuffin.name": "Schoko-Muffin",
+      "catalog.product.lekvarosBukta.name": "Marmeladen Buchteln",
+      "catalog.product.lekvarosKifli.name": "Marmeladenkipferl",
+      "catalog.product.turosBatyu.name": "Topfenbatyu",
+      "catalog.product.fank.name": "Krapfen",
+      "catalog.product.burgonyasPogi.name": "Kartoffelpogatschen",
+      "catalog.product.tepertosPogi.name": "Grammelpogatschen",
+      "catalog.product.sajtosPogi.name": "Käsepogatschen",
+      "catalog.product.hamburgerzsemle.name": "Sesam-Hamburgerbrötchen",
       "mobile.onTheWay": "Unterwegs zu dir!",
       "footer.copyright": "© 2026 Földváry László (Laszlo.UI). Alle Rechte vorbehalten.",
       "footer.tagline": "Powered by Laszlo.UI · foeldvary.com",
@@ -588,6 +628,26 @@
       "stock.orderTitle": "Cake and dessert orders",
       "stock.orderText": "You can pre-order our artisan cakes and desserts.",
       "stock.orderCta": "Order",
+      "catalog.meta.title": "Babusgatós — Stock",
+      "catalog.heroTitle": "What the bakery bakes",
+      "catalog.heroText": "Our artisan breads and pastries — baked in the oven. Available from the van according to daily stock.",
+      "catalog.product.felbarna.name": "Sourdough Half-Brown Babusgatós",
+      "catalog.product.burgonyas.name": "Sourdough Potato",
+      "catalog.product.kendermagos.name": "Sourdough Hemp Seed",
+      "catalog.product.wholemeal.name": "Sourdough Wholemeal",
+      "catalog.product.rye.name": "Sourdough Rye Babusgatós",
+      "catalog.product.kakaosCsiga.name": "Chocolate Roll",
+      "catalog.product.diosRetes.name": "Walnut strudel",
+      "catalog.product.turosRetes.name": "Cheese / Apple Strudel",
+      "catalog.product.csokisMuffin.name": "Chocolate Muffin",
+      "catalog.product.lekvarosBukta.name": "Jam Buns",
+      "catalog.product.lekvarosKifli.name": "Jam croissant",
+      "catalog.product.turosBatyu.name": "Cottage cheese parcel",
+      "catalog.product.fank.name": "Doughnut",
+      "catalog.product.burgonyasPogi.name": "Potato pogácsa",
+      "catalog.product.tepertosPogi.name": "Crackling pogácsa",
+      "catalog.product.sajtosPogi.name": "Cheese pogácsa",
+      "catalog.product.hamburgerzsemle.name": "Sesame burger bun",
       "mobile.onTheWay": "On the way to you!",
       "footer.copyright": "© 2026 Földváry László (Laszlo.UI). All rights reserved.",
       "footer.tagline": "Powered by Laszlo.UI · foeldvary.com",
@@ -871,6 +931,8 @@
       document.title = t("checkout.meta.title");
     } else if (document.body.dataset.page === "product-malnas") {
       document.title = t("product.malnas.meta.title");
+    } else if (document.body.dataset.page === "catalog") {
+      document.title = t("catalog.meta.title");
     } else {
       document.title = t("meta.title");
     }
@@ -903,6 +965,8 @@
       document.title = t("checkout.meta.title");
     } else if (document.body.dataset.page === "product-malnas") {
       document.title = t("product.malnas.meta.title");
+    } else if (document.body.dataset.page === "catalog") {
+      document.title = t("catalog.meta.title");
     } else {
       document.title = t("meta.title");
     }
