@@ -4,6 +4,12 @@ Thumbs.db
 .env
 .env.*
 node_modules/
+
+# Local storage backups contain push endpoints and GPS history.
+babusgatos-store*.json
+*.backup.json
+*.redis-export.json
+backups/
 .vercel
 
 # Stitch dev exports (MCP sync — lokálisan marad, nem megy élesre)
