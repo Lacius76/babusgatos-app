@@ -1,6 +1,7 @@
 const STORE_KEY = "babusgatos:van-location";
 const { getStore } = require("../lib/store");
 const { maybeNotifyNagycenkArrival, isWithinNagycenk } = require("../lib/push");
+const { normalizeUnixSeconds, storedUnixSeconds } = require("../lib/unix-time");
 
 function memoryStore() {
   if (!globalThis.__babusgatosVanLocation) {
@@ -127,22 +128,24 @@ module.exports = async function handler(req, res) {
       return res.status(200).json([]);
     }
 
+    const fixTst = normalizeUnixSeconds(payload?.tst);
     const record = {
       lat: coords.lat,
       lon: coords.lon,
-      tst: payload?.tst ?? Math.floor(Date.now() / 1000),
+      tst: storedUnixSeconds(payload?.tst),
       tid: payload?.tid ?? null,
       type: payload?._type ?? "location",
       updatedAt: new Date().toISOString(),
     };
 
+    // A failed write must reject. HTTP 200 would make OwnTracks drop the point.
     await saveLocation(record);
     console.log("OwnTracks GPS mentve:", record);
 
     try {
       const isInRange = isWithinNagycenk(coords.lat, coords.lon);
       console.log("Nagycenken belül:", isInRange, { lat: coords.lat, lon: coords.lon });
-      const result = await maybeNotifyNagycenkArrival(coords.lat, coords.lon);
+      const result = await maybeNotifyNagycenkArrival(coords.lat, coords.lon, fixTst);
       console.log("Push küldés eredménye:", result);
     } catch (err) {
       console.log("Push küldés hiba:", err?.message || err);
